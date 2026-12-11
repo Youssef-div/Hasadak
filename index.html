@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#176b45">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>حصادك | منصتك الزراعية</title>
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+<div class="app" id="app">
+<header class="topbar">
+  <div class="brand"><div class="logo"><img src="logo.jpeg" alt="شعار حصادك"></div><span>حصادك <span class="small">HASADAK</span></span></div>
+  <div class="top-actions"><button class="iconbtn mobile-menu-toggle" onclick="toggleMobileDrawer()">☰</button>
+    <button class="iconbtn" id="langBtn" onclick="toggleLang()">EN</button>
+    <button class="iconbtn" id="themeBtn" onclick="toggleTheme()">🌙</button>
+    <button class="iconbtn wide" onclick="showPage('notifications')">🔔 <span id="notifCount">2</span></button>
+    <button class="btn primary wide" id="accountBtn" onclick="logout()">تسجيل الخروج</button>
+  </div>
+</header>
+<div id="authView" class="auth card hide"></div>
+<div class="layout" id="mainLayout">
+  <aside class="sidebar">
+    <div class="user-mini"><div class="user-row"><div class="avatar" id="sideAvatar">م</div><div><div class="user-name" id="sideName">ضيف حصادك</div><div class="small" id="sideRole">مزارع</div></div></div></div>
+    <div class="navlabel" data-ar="القائمة الرئيسية" data-en="MAIN MENU">القائمة الرئيسية</div>
+    <div id="sideNav"></div>
+    <div class="navlabel" data-ar="الحساب" data-en="ACCOUNT">الحساب</div>
+    <button class="navbtn" onclick="showPage('profile')"><span class="ico">👤</span><span data-ar="ملفي الشخصي" data-en="My profile">ملفي الشخصي</span></button>
+    <button class="navbtn" onclick="showPage('settings')"><span class="ico">⚙️</span><span data-ar="الإعدادات" data-en="Settings">الإعدادات</span></button>
+    <button class="navbtn" onclick="logout()"><span class="ico">↪</span><span data-ar="تسجيل الخروج" data-en="Log out">تسجيل الخروج</span></button>
+  </aside>
+  <main class="main" id="main"></main>
+</div>
+<nav class="bottomnav" id="bottomNav"></nav>
+<div class="mobile-drawer" id="mobileDrawer" onclick="if(event.target===this)toggleMobileDrawer(false)"><div class="mobile-drawer-panel"><div class="drawer-head"><div class="drawer-brand"><div class="logo"><img src="logo.jpeg" alt="شعار حصادك"></div><b>حصادك HASADAK</b></div><button class="iconbtn" onclick="toggleMobileDrawer(false)">✕</button></div><div class="user-mini"><b id="drawerName">ضيف حصادك</b><div class="small" id="drawerRole">مزارع</div></div><div id="drawerNav"></div><hr><button class="navbtn" onclick="showPage('profile');toggleMobileDrawer(false)">👤 ملفي الشخصي</button><button class="navbtn" onclick="showPage('settings');toggleMobileDrawer(false)">⚙️ الإعدادات</button><button class="navbtn" onclick="logout()">↪ تسجيل الخروج</button></div></div>
+<div class="toast" id="toast"></div>
+</div>
+<script src="script.js"></script>
+
+</body>
+</html>
